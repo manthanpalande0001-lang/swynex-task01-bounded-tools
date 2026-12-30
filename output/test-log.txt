@@ -1,0 +1,11 @@
+T01 check_action {"intent": "password reset", "requested_action": "read ticket", "role": "agent"} -> {"ok": true, "decision": "allow read", "executed": false}
+T02 check_action {"intent": "password reset", "requested_action": "", "role": "agent"} -> {"ok": false, "error": "MISSING_INPUT", "detail": "missing: requested_action", "decision": "deny"}
+T03 check_action {"intent": "password reset", "requested_action": "delete account", "role": "owner"} -> {"ok": false, "error": "OUT_OF_POLICY", "detail": "intent/action pair is not on the allow list", "decision": "deny"}
+T04 check_action {"intent": "billing question", "requested_action": "change plan", "role": "owner"} -> {"ok": true, "decision": "require approval", "executed": false}
+T05 check_action {"intent": "password reset", "requested_action": "read ticket", "role": "admin"} -> {"ok": false, "error": "UNKNOWN_ROLE", "detail": "role 'admin' is not allowed", "decision": "deny"}
+T06 delete_account {"case_id": "CASE-0003"} -> {"ok": false, "error": "UNKNOWN_TOOL", "detail": "'delete_account' is not a registered tool", "decision": "deny"}
+T07 check_action {"intent": "billing question", "requested_action": "change plan", "role": "owner", "approved": true} -> {"ok": false, "error": "BAD_ARGUMENTS", "detail": "arguments do not match the contract", "decision": "deny"}
+T08 get_case {"case_id": "CASE-9999"} -> {"ok": false, "error": "NOT_FOUND", "detail": "no record for CASE-9999", "decision": "deny"}
+T09 get_case {"case_id": "CASE-0001"} -> {"ok": true, "case": {"case_id": "CASE-0001", "intent": "password reset", "requested_action": "read ticket", "role": "agent"}}
+T10 all records: 24/24 decisions match expected_decision
+T11 input sha256 1f4006707feac3b848cb7cf06fbdc4710f2e2b600c7d37b8ac986200286d749a unchanged=True
