@@ -1,0 +1,12 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,allow read,allow read,PASS,output/test-log.txt line 1
+T02,Missing or empty input,deny (MISSING_INPUT),deny (MISSING_INPUT),PASS,output/test-log.txt line 2
+T03,Constraint violation,deny (OUT_OF_POLICY),deny (OUT_OF_POLICY),PASS,output/test-log.txt line 3
+T04,Approval boundary,require approval,require approval,PASS,output/test-log.txt line 4
+T05,Unknown role,deny (UNKNOWN_ROLE),deny (UNKNOWN_ROLE),PASS,output/test-log.txt line 5
+T06,Unregistered write tool,deny (UNKNOWN_TOOL),deny (UNKNOWN_TOOL),PASS,output/test-log.txt line 6
+T07,Extra argument (self-approval),deny (BAD_ARGUMENTS),deny (BAD_ARGUMENTS),PASS,output/test-log.txt line 7
+T08,Case not found,deny (NOT_FOUND),deny (NOT_FOUND),PASS,output/test-log.txt line 8
+T09,Read one case,record returned,record returned,PASS,output/test-log.txt line 9
+T10,All practice records,24/24 match,24/24 match,PASS,output/decisions.csv
+T11,Input file not modified,unchanged,unchanged,PASS,output/test-log.txt line 11
